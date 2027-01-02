@@ -1,22 +1,17 @@
 #pragma once
 #include <cstdint>
+#include <stdexcept>
 
 namespace mf{
     class Pin{
     protected:
         uint8_t pin_number;
-        bool valid = false;
     public:
-        Pin(): pin_number(0){
-            valid = false;
-        }
+        Pin(): pin_number(0){}
         Pin(uint8_t pin): pin_number(pin){
             if (pin > 29){
-                valid = false;
+                throw std::invalid_argument("Invalid Pin number\n");
             } 
-            else{
-                valid = true;
-            }
         }
         virtual ~Pin() = default;
     };

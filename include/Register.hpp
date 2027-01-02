@@ -20,7 +20,6 @@ namespace mf{
         constexpr uintptr_t MF_ADC_BASE = 0x400a0000;
         constexpr uintptr_t MF_ADC_CS = 0x00;
         constexpr uintptr_t MF_ADC_RESULT = 0x04;
-
         class Register {
         private:
             uintptr_t address {};
@@ -30,7 +29,7 @@ namespace mf{
             Register(uintptr_t addr) : address(addr){}
             uint32_t read(){
                 if (address == 0){
-                    return;
+                    return 0;
                 }
                 volatile uint32_t *reg = reinterpret_cast <volatile uint32_t*>(address);
                 return *reg;
